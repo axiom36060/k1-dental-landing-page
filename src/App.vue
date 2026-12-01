@@ -38,7 +38,7 @@ const cardH = computed(() => (ui.phone ? '380px' : '420px'))
 const mapH = computed(() => (ui.phone ? '280px' : '480px'))
 const track = computed(() => ui.phone
   ? { display: 'flex', gap: '12px', overflowX: 'auto', scrollSnapType: 'x mandatory', scrollPaddingLeft: '16px', margin: '0 -16px', padding: '0 16px 4px', scrollbarWidth: 'none' }
-  : { display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(300px,1fr))', gap: '16px' })
+  : { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))', gap: '16px' })
 
 const onResize = () => (ui.w = window.innerWidth)
 let stopMotion
@@ -96,7 +96,7 @@ onBeforeUnmount(() => {
     </div>
   </section>
 
-  <section id="about" data-screen-label="About" style="padding:clamp(56px,8vw,120px) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,80px);align-items:center">
+  <section id="about" data-screen-label="About" style="padding:clamp(56px,8vw,120px) 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,80px);align-items:center">
     <div data-reveal style="display:grid;grid-template-columns:1.1fr .9fr;gap:12px;height:clamp(340px,42vw,560px)">
       <div style="position:relative;border-radius:24px;overflow:hidden"><img data-zoom :src="u('1762625570087-6d98fca29531', 1800)" alt="Reception / waiting lounge" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
       <div style="display:grid;grid-template-rows:1fr auto;gap:14px">
@@ -113,7 +113,7 @@ onBeforeUnmount(() => {
     </div>
   </section>
 
-  <section id="dentist" data-screen-label="Dentist" style="padding:clamp(56px,8vw,120px) 0">
+  <section id="dentist" data-screen-label="Dentist" style="padding:clamp(56px,8vw,120px) 0 0">
     <div data-reveal style="background:#f3e7e9;border-radius:clamp(24px,3vw,40px);padding:clamp(16px,2vw,24px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(24px,4vw,64px);align-items:center">
       <div style="position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden">
         <div style="position:absolute;inset:0;overflow:hidden;background:rgba(127,127,127,.08);font:13px/1.3 system-ui,-apple-system,sans-serif">
@@ -139,7 +139,7 @@ onBeforeUnmount(() => {
     </div>
   </section>
 
-  <section id="studio" data-screen-label="Studio" style="padding:clamp(56px,8vw,120px) 0">
+  <section id="studio" data-screen-label="Studio" style="padding:clamp(56px,8vw,120px) 0 0">
     <div data-reveal style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:clamp(28px,4vw,48px)">
       <span style="background:#f3e7e9;color:#8c1032;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500">The studio</span>
       <h2 style="margin:0;font-weight:400;font-size:clamp(34px,4vw,60px);line-height:1.02;letter-spacing:-.03em;max-width:760px;text-wrap:balance">A calm, spotless space <span style="font-family:'Instrument Serif',serif;font-style:italic">near Hulimavu Metro</span></h2>
@@ -149,7 +149,7 @@ onBeforeUnmount(() => {
     </div>
   </section>
 
-  <section id="treatments" data-screen-label="Treatments" style="padding:clamp(56px,8vw,120px) 0">
+  <section id="treatments" data-screen-label="Treatments" style="padding:clamp(56px,8vw,120px) 0 0">
     <div data-reveal style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(28px,4vw,48px)">
       <div style="display:flex;flex-direction:column;gap:16px;max-width:640px">
         <span style="align-self:flex-start;background:#f3e7e9;color:#8c1032;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500">Our treatments</span>
@@ -175,7 +175,7 @@ onBeforeUnmount(() => {
     </div>
   </section>
 
-  <section id="visit" data-screen-label="Visit" style="padding:clamp(56px,8vw,120px) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px">
+  <section id="visit" data-screen-label="Visit" style="padding:clamp(56px,8vw,120px) 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px">
     <div data-reveal style="background:#1a1416;color:#faf8f5;border-radius:clamp(24px,3vw,40px);padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:28px">
       <span style="align-self:flex-start;background:rgba(255,255,255,.1);border-radius:999px;padding:6px 14px;font-size:13px">Visit us</span>
       <h2 style="margin:0;font-weight:400;font-size:clamp(34px,4vw,58px);line-height:1.02;letter-spacing:-.03em">Conveniently located <span style="font-family:'Instrument Serif',serif;font-style:italic">in Hulimavu</span></h2>
@@ -194,7 +194,7 @@ onBeforeUnmount(() => {
     <div data-reveal :style="{ minHeight: mapH }" style="position:relative;border-radius:clamp(24px,3vw,40px);overflow:hidden;background:#e9e2e3"><iframe title="Map to K1 Danta Studio" src="https://maps.google.com/maps?q=Hulimavu%20Metro%20Station%2C%20Bannerghatta%20Road%2C%20Bengaluru&z=16&output=embed" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
   </section>
 
-  <section data-screen-label="CTA" style="padding:0 0 clamp(56px,8vw,120px)">
+  <section data-screen-label="CTA" style="padding:clamp(56px,8vw,120px) 0">
     <div data-reveal style="background:#8c1032;color:#fff;border-radius:clamp(24px,3vw,40px);padding:clamp(40px,7vw,96px) clamp(24px,4vw,56px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:28px">
       <h2 style="margin:0;font-weight:400;font-size:clamp(34px,5vw,76px);line-height:1;letter-spacing:-.035em;max-width:900px;text-wrap:balance">Your next step toward a <span style="font-family:'Instrument Serif',serif;font-style:italic">healthier, more confident</span> smile</h2>
       <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
