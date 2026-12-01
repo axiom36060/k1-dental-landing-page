@@ -1,0 +1,19 @@
+html,body{margin:0;background:#faf8f5;color:#1a1416;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+a:hover{color:#8c1032}
+html,*{scrollbar-width:none}
+::-webkit-scrollbar{display:none}
+
+/* style-hover from the design (inline styles win, hence !important) */
+.h-pill:hover{background:#f3e7e9!important}
+.h-wine:hover{background:#6e0b26!important;color:#fff!important}
+.h-card:hover{box-shadow:0 0 0 1px #8c1032!important}
+.h-bright:hover{background:#a8153d!important;color:#fff!important}
+.h-glass:hover{background:rgba(255,255,255,.18)!important;color:#fff!important}
+.h-ghost:hover{background:rgba(255,255,255,.1)!important;color:#fff!important}
+
+/* Lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
