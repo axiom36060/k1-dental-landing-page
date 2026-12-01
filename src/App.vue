@@ -37,7 +37,7 @@ const contactRows = [
 const cardH = computed(() => (ui.phone ? '380px' : '420px'))
 const mapH = computed(() => (ui.phone ? '280px' : '480px'))
 const track = computed(() => ui.phone
-  ? { display: 'flex', gap: '12px', overflowX: 'auto', scrollSnapType: 'x mandatory', scrollPaddingLeft: '16px', margin: '0 -16px', padding: '0 16px 4px', scrollbarWidth: 'none' }
+  ? { display: 'flex', gap: '12px', overflowX: 'auto', scrollSnapType: 'x mandatory', scrollPaddingLeft: 'clamp(16px,3vw,40px)', margin: '0 calc(-1 * clamp(16px,3vw,40px))', padding: '0 clamp(16px,3vw,40px) 4px', scrollbarWidth: 'none' }
   : { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))', gap: '16px' })
 
 const onResize = () => (ui.w = window.innerWidth)
@@ -74,7 +74,7 @@ onBeforeUnmount(() => {
 <main id="top" style="max-width:1400px;margin:0 auto;padding:0 clamp(16px,3vw,40px)">
 
   <section data-screen-label="Hero" style="padding-top:8px">
-    <div style="position:relative;height:clamp(480px,86vh,840px);border-radius:clamp(20px,2.4vw,36px);overflow:hidden;background:#2a2023">
+    <div :style="{ height: ui.phone ? 'max(420px, calc(100svh - 160px))' : 'clamp(480px,86vh,840px)' }" style="position:relative;border-radius:clamp(20px,2.4vw,36px);overflow:hidden;background:#2a2023">
       <img data-hero-img :src="u('1777331903190-341a3dd0441b', 1800)" alt="Hero photo — smiling patient / bright treatment room" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
       <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,10,13,0) 35%,rgba(20,10,13,.62) 100%)"></div>
       <div style="position:absolute;left:0;right:0;bottom:0;padding:clamp(20px,3.4vw,48px) clamp(20px,3.4vw,48px) clamp(48px,4.6vw,64px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;pointer-events:none">
@@ -207,7 +207,7 @@ onBeforeUnmount(() => {
 
 <footer style="border-top:1px solid rgba(0,0,0,.08)">
   <div style="max-width:1400px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(16px,3vw,40px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:32px">
-    <div style="display:flex;flex-direction:column;gap:12px"><img src="/assets/k1-logo.png" alt="K1 Danta Studio — Your smile, our signature"style="width:170px;mix-blend-mode:multiply"></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><img src="/assets/k1-logo.png" alt="K1 Danta Studio — Your smile, our signature" style="width:170px;mix-blend-mode:multiply"></div>
     <div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><span style="font-size:13px;color:#7a6f72">Explore</span><a v-for="[href, label] in navLinks.slice(0, 4)" :key="href" :href="href">{{ label }}</a></div>
     <div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><span style="font-size:13px;color:#7a6f72">Contact</span><a href="tel:8792885556">8792885556</a><a href="mailto:k1dantastudio@gmail.com">k1dantastudio@gmail.com</a><a :href="WA">WhatsApp</a></div>
     <div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><span style="font-size:13px;color:#7a6f72">Address</span><span style="line-height:1.5;color:#4d4346">#76/1, MS Arcade, Above Bodycraft, Pai Layout, Hulimavu, Bannerghatta Road, Bengaluru, 560076</span></div>
