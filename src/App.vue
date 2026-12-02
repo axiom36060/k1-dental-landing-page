@@ -37,7 +37,7 @@ const contactRows = [
 const cardH = computed(() => (ui.phone ? '380px' : '420px'))
 const mapH = computed(() => (ui.phone ? '280px' : '480px'))
 const track = computed(() => ui.phone
-  ? { display: 'flex', gap: '12px', overflowX: 'auto', scrollSnapType: 'x mandatory', scrollPaddingLeft: 'clamp(16px,3vw,40px)', margin: '0 calc(-1 * clamp(16px,3vw,40px))', padding: '0 clamp(16px,3vw,40px) 4px', scrollbarWidth: 'none' }
+  ? { display: 'flex', gap: '12px', overflowX: 'auto', scrollSnapType: 'x mandatory', margin: '0 calc(-1 * clamp(16px,3vw,40px))', padding: '0 11vw 4px', scrollbarWidth: 'none' }
   : { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))', gap: '16px' })
 
 const onResize = () => (ui.w = window.innerWidth)
@@ -145,7 +145,7 @@ onBeforeUnmount(() => {
       <h2 style="margin:0;font-weight:400;font-size:clamp(34px,4vw,60px);line-height:1.02;letter-spacing:-.03em;max-width:760px;text-wrap:balance">A calm, spotless space <span style="font-family:'Instrument Serif',serif;font-style:italic">near Hulimavu Metro</span></h2>
     </div>
     <div data-stagger :style="track">
-      <div v-for="[id, alt] in studio" :key="id" :style="{ height: cardH }" style="position:relative;flex:0 0 78%;scroll-snap-align:start;border-radius:24px;overflow:hidden"><img data-zoom :src="u(id, 1800)" :alt="alt" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+      <div v-for="[id, alt] in studio" :key="id" :style="{ height: cardH }" style="position:relative;flex:0 0 78vw;scroll-snap-align:center;border-radius:24px;overflow:hidden"><img data-zoom :src="u(id, 1800)" :alt="alt" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
     </div>
   </section>
 
@@ -158,7 +158,7 @@ onBeforeUnmount(() => {
       <p style="margin:0;max-width:380px;font-size:16px;line-height:1.6;color:#4d4346">From routine check-ups to full mouth rehabilitation — every plan is built around your oral health, comfort and budget.</p>
     </div>
     <div data-stagger :style="track">
-      <a v-for="t in treatments" :key="t.num" href="#visit" class="h-card" :style="{ height: cardH }" style="display:flex;flex-direction:column;flex:0 0 78%;scroll-snap-align:start;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.05)">
+      <a v-for="t in treatments" :key="t.num" href="#visit" class="h-card" :style="{ height: cardH }" style="display:flex;flex-direction:column;flex:0 0 78vw;scroll-snap-align:center;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.05)">
         <div style="position:relative;flex:1;min-height:0;margin:8px 8px 0;border-radius:18px;overflow:hidden;background:#e9e2e3">
           <img :src="t.src" :alt="t.alt" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
           <div style="position:absolute;top:12px;left:12px;pointer-events:none;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:500;color:#8c1032">{{ t.num }}</div>
@@ -168,7 +168,7 @@ onBeforeUnmount(() => {
           <span style="flex:none;width:36px;height:36px;border-radius:50%;background:#f3e7e9;color:#8c1032;display:grid;place-items:center">↗</span>
         </div>
       </a>
-      <div :style="{ height: cardH }" style="flex:0 0 78%;scroll-snap-align:start;border-radius:24px;background:#8c1032;color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:space-between">
+      <div :style="{ height: cardH }" style="flex:0 0 78vw;scroll-snap-align:center;border-radius:24px;background:#8c1032;color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:space-between">
         <div style="font-family:'Instrument Serif',serif;font-size:38px;line-height:1.05">Not sure what you need?</div>
         <div style="display:flex;flex-direction:column;gap:14px"><p style="margin:0;font-size:15px;line-height:1.55;opacity:.9">Book a check-up and Dr. Nandini will walk you through every option.</p><a :href="WA" style="align-self:flex-start;background:#fff;color:#8c1032;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:500">Book a consultation</a></div>
       </div>
