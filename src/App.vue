@@ -7,7 +7,6 @@ const ui = useUi()
 const root = ref(null)
 const slides = ref(null)
 const scrolled = ref(false)
-const hasDoctor = ref(false) // drop a portrait at public/doctor.jpg to fill the slot
 
 const WA = 'https://wa.me/918792885556'
 const u = (id, w) => `https://images.unsplash.com/photo-${id}?fm=jpg&q=70&w=${w}&auto=format&fit=crop`
@@ -17,10 +16,10 @@ const treatments = [
   ['Cosmetic & Aesthetic Dentistry', 'Smile designing & makeovers planned around your face.', 'Bright smile close-up', '1677026010083-78ec7f1b84ed'],
   ['Dental Implants & Tooth Replacement', 'Permanent, natural-looking teeth that feel like your own.', 'Implant model', '1777445826358-f95518f49b44'],
   ['Restorative Dentistry', 'Repair, strengthen & rebuild worn or damaged teeth.', 'Crown / filling', '1771442873035-474765b40ac6'],
-  ["Children's Dentistry", 'Gentle, patient care for little smiles.', 'Child patient', '1588776814546-daab30f310ce'],
+  ["Children's Dentistry", 'Gentle, patient care in our play-themed kids’ room.', 'Kids’ dental chair at K1 Danta Studio', '/photos/kids-chair.jpg'],
   ['Gum & Oral Care', 'Healthy foundations that protect your smile for life.', 'Gum care', '1489278353717-f64c6ee8a4d2'],
   ['Emergency Dental Care', 'Urgent help with pain, swelling or a broken tooth.', 'Emergency visit', '1771442873038-dda05b6ca447'],
-].map(([name, desc, ph, id], i) => ({ name, desc, src: u(id, 1000), alt: ph + ' photo', num: String(i + 1).padStart(2, '0') }))
+].map(([name, desc, ph, id], i) => ({ name, desc, src: id.startsWith('/') ? id : u(id, 1000), alt: ph, num: String(i + 1).padStart(2, '0') }))
 
 // Illustrative stock photos until real patient cases are added (see todo.md).
 const smiles = [
@@ -32,10 +31,14 @@ const smiles = [
 ]
 
 const navLinks = [['#about', 'About'], ['#dentist', 'Dentist'], ['#studio', 'The Studio'], ['#treatments', 'Treatments'], ['#smiles', 'Smiles'], ['#visit', 'Contact']]
+// [file, caption, object-position]
 const studio = [
-  ['1643660526741-094639fbe53a', 'Clinic exterior / MS Arcade'],
-  ['1598256989800-fe5f95da9787', 'Operatory with natural light'],
-  ['1606811856475-5e6fcdc6e509', 'Sterilisation area'],
+  ['exterior', '3rd floor, MS Arcade — above Bodycraft', 'center 40%'],
+  ['kids-room', 'Play-themed kids’ room', 'center'],
+  ['sterilisation', 'Sterilisation & autoclave area', 'center'],
+  ['uv-chamber', 'UV sterilisation chamber', 'center 60%'],
+  ['accessible', 'Wheelchair accessible', 'center 70%'],
+  ['consultation', 'Private consultation room', 'center'],
 ]
 const contactRows = [
   ['Address', '#76/1, MS Arcade, Above Bodycraft, Pai Layout, Near Hulimavu Metro Station, Hulimavu, Bannerghatta Road, Bengaluru, 560076'],
@@ -49,7 +52,7 @@ const cardH = computed(() => (ui.phone ? '380px' : '420px'))
 const mapH = computed(() => (ui.phone ? '280px' : '480px'))
 const track = computed(() => ui.phone
   ? { display: 'flex', gap: '12px', overflowX: 'auto', scrollSnapType: 'x mandatory', margin: '0 calc(-1 * clamp(16px,3vw,40px))', padding: '0 11vw 4px', scrollbarWidth: 'none' }
-  : { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))', gap: '16px' })
+  : { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,340px),1fr))', gap: '16px' })
 
 // Header turns solid once the hero is mostly scrolled past; stays clear over the open menu.
 const solid = computed(() => scrolled.value && !ui.showMenu)
@@ -135,9 +138,9 @@ onBeforeUnmount(() => {
 
   <section id="about" data-screen-label="About" style="padding:clamp(56px,8vw,120px) 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,80px);align-items:center">
     <div data-reveal style="display:grid;grid-template-columns:1.1fr .9fr;gap:12px;height:clamp(340px,42vw,560px)">
-      <div style="position:relative;border-radius:24px;overflow:hidden"><img data-zoom :src="u('1762625570087-6d98fca29531', 1800)" alt="Reception / waiting lounge" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+      <div style="position:relative;border-radius:24px;overflow:hidden"><img data-zoom src="/photos/operatory.jpg" alt="Dental chair in a K1 Danta Studio operatory" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
       <div style="display:grid;grid-template-rows:1fr auto;gap:14px">
-        <div style="position:relative;border-radius:24px;overflow:hidden"><img data-zoom :src="u('1629909613654-28e377c37b09', 1800)" alt="Treatment chair detail" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+        <div style="position:relative;border-radius:24px;overflow:hidden"><img data-zoom src="/photos/reception.jpg" alt="Reception and waiting area" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
         <div style="background:#8c1032;color:#fff;border-radius:24px;padding:20px"><div data-count="7" style="font-family:'Instrument Serif',serif;font-size:44px;line-height:1">7</div><div style="font-size:14px;opacity:.85;margin-top:6px">specialities under one roof</div></div>
       </div>
     </div>
@@ -153,16 +156,7 @@ onBeforeUnmount(() => {
   <section id="dentist" data-screen-label="Dentist" style="padding:clamp(56px,8vw,120px) 0 0">
     <div data-reveal style="background:#f3e7e9;border-radius:clamp(24px,3vw,40px);padding:clamp(16px,2vw,24px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(24px,4vw,64px);align-items:center">
       <div style="position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden">
-        <div style="position:absolute;inset:0;overflow:hidden;background:rgba(127,127,127,.08);font:13px/1.3 system-ui,-apple-system,sans-serif">
-          <img v-show="hasDoctor" :src="'/doctor.jpg'" alt="Portrait — Dr. Nandini N" @load="hasDoctor = true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
-          <template v-if="!hasDoctor">
-            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.45"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-              <div style="max-width:90%;font-weight:500;letter-spacing:.01em;opacity:.75">Portrait — Dr. Nandini N</div>
-            </div>
-            <div style="position:absolute;inset:0;pointer-events:none;border:1.5px dashed currentColor;opacity:.35"></div>
-          </template>
-        </div>
+        <img data-zoom src="/photos/doctor.jpg" alt="Dr. Nandini N, Dental Surgeon at K1 Danta Studio" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block">
       </div>
       <div style="display:flex;flex-direction:column;gap:22px;padding:clamp(4px,2vw,32px)">
         <span class="eyebrow">Meet your dentist</span>
@@ -183,7 +177,10 @@ onBeforeUnmount(() => {
       <h2 style="margin:0;font-weight:400;font-size:clamp(34px,4vw,60px);line-height:1.02;letter-spacing:-.03em;max-width:760px;text-wrap:balance">A calm, spotless space <span class="accent">near Hulimavu Metro</span></h2>
     </div>
     <div data-stagger :style="track">
-      <div v-for="[id, alt] in studio" :key="id" :style="{ height: cardH }" style="position:relative;flex:0 0 78vw;scroll-snap-align:center;border-radius:24px;overflow:hidden"><img data-zoom :src="u(id, 1800)" :alt="alt" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+      <figure v-for="[file, caption, pos] in studio" :key="file" :style="{ height: cardH }" style="position:relative;margin:0;flex:0 0 78vw;scroll-snap-align:center;border-radius:24px;overflow:hidden">
+        <img data-zoom :src="`/photos/${file}.jpg`" :alt="caption" loading="lazy" :style="{ objectPosition: pos }" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+        <figcaption class="glass-dark" style="position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);border-radius:999px;padding:8px 14px;font-size:13px;color:#fff">{{ caption }}</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -203,7 +200,7 @@ onBeforeUnmount(() => {
         </div>
       </a>
       <a :href="WA" class="wwd-tile wwd-cta">
-        <img :src="u('1629909613654-28e377c37b09', 1000)" alt="" loading="lazy">
+        <img src="/photos/reception.jpg" alt="" loading="lazy">
         <div class="wwd-cap glass-dark">
           <h3>Not sure what you need?</h3>
           <p>Book a check-up and Dr. Nandini will walk you through every option.</p>
