@@ -13,22 +13,22 @@ const BOOK = 'https://k1-danta.360axiom.com/book'
 const u = (id, w) => `https://images.unsplash.com/photo-${id}?fm=jpg&q=70&w=${w}&auto=format&fit=crop`
 
 const treatments = [
-  ['General & Preventive Dentistry', 'Check-ups, cleaning & everyday care that keeps problems small.', 'Dental check-up', '1606811971618-4486d14f3f99'],
-  ['Cosmetic & Aesthetic Dentistry', 'Smile designing & makeovers planned around your face.', 'Bright smile close-up', '1677026010083-78ec7f1b84ed'],
+  ['General & Preventive Dentistry', 'Check-ups, cleaning & everyday care that keeps problems small.', 'Dental check-up', '1697033803887-b1a061290569'],
+  ['Cosmetic & Aesthetic Dentistry', 'Smile designing & makeovers planned around your face.', 'Bright smile close-up', '1790575188592-e63d4886b839'],
   ['Dental Implants & Tooth Replacement', 'Permanent, natural-looking teeth that feel like your own.', 'Implant model', '1777445826358-f95518f49b44'],
   ['Restorative Dentistry', 'Repair, strengthen & rebuild worn or damaged teeth.', 'Crown / filling', '1771442873035-474765b40ac6'],
   ["Children's Dentistry", 'Gentle, patient care in our play-themed kids’ room.', 'Kids’ dental chair at K1 Danta Studio', '/photos/kids-chair.jpg'],
-  ['Gum & Oral Care', 'Healthy foundations that protect your smile for life.', 'Gum care', '1489278353717-f64c6ee8a4d2'],
+  ['Gum & Oral Care', 'Healthy foundations that protect your smile for life.', 'Gum care', '1795883103418-5d7d58d145d5'],
   ['Emergency Dental Care', 'Urgent help with pain, swelling or a broken tooth.', 'Emergency visit', '1771442873038-dda05b6ca447'],
 ].map(([name, desc, ph, id], i) => ({ name, desc, src: id.startsWith('/') ? id : u(id, 1000), alt: ph, num: String(i + 1).padStart(2, '0') }))
 
 // Illustrative stock photos until real patient cases are added (see todo.md).
 const smiles = [
-  ['1494790108377-be9c29b29330', 'Smile Designing'],
-  ['1580489944761-15a19d654956', 'Cosmetic Dentistry'],
-  ['1507003211169-0a1dd7228f2d', 'Dental Implants'],
-  ['1573496359142-b8d87734a5a2', 'Restorative Care'],
-  ['1508214751196-bcfd4ca60f91', 'Gum & Oral Care'],
+  ['1590496467384-cb0ddfdd0fd7', 'Smile Designing'],
+  ['1757744705465-ea08b0ddc38a', 'Cosmetic Dentistry'],
+  ['1725477830971-dc793c21258e', 'Dental Implants'],
+  ['1790575545510-85807524d1c6', 'Restorative Care'],
+  ['1789500381106-ba13068a6520', 'Gum & Oral Care'],
 ]
 
 const navLinks = [['#about', 'About'], ['#dentist', 'Dentist'], ['#studio', 'The Studio'], ['#treatments', 'Treatments'], ['#smiles', 'Smiles'], ['#visit', 'Contact']]
@@ -123,7 +123,7 @@ onBeforeUnmount(() => {
 </Transition>
 
 <section id="top" class="hero" data-screen-label="Hero">
-  <img data-hero-img :src="u('1777331903190-341a3dd0441b', 2400)" alt="Smiling patient in a bright treatment room" fetchpriority="high">
+  <img data-hero-img :src="u('1681939278218-a755fb2bf2d3', 2400)" alt="Dentist treating a patient in a bright clinic" fetchpriority="high">
   <div class="hero-shade"></div>
   <div class="hero-in">
     <div data-hero-in class="badge glass"><i></i>Now open in Hulimavu, Bengaluru</div>
@@ -232,8 +232,8 @@ onBeforeUnmount(() => {
       </div>
       <a :href="BOOK" class="u-link">Your smile could be next — book a consultation</a>
     </div>
-    <div class="split split-top" data-split-top><img :src="u('1677026010083-78ec7f1b84ed', 2000)" alt=""></div>
-    <div class="split split-bot" data-split-bot><img :src="u('1677026010083-78ec7f1b84ed', 2000)" alt=""></div>
+    <div class="split split-top" data-split-top><img :src="u('1595754883593-e274aaa13580', 2000)" alt=""></div>
+    <div class="split split-bot" data-split-bot><img :src="u('1595754883593-e274aaa13580', 2000)" alt=""></div>
     <div class="split-label" data-split-label>Your smile, our signature</div>
   </div>
 </section>
