@@ -9,6 +9,7 @@ const slides = ref(null)
 const scrolled = ref(false)
 
 const WA = 'https://wa.me/918792885556'
+const BOOK = 'https://k1-danta.360axiom.com/book'
 const u = (id, w) => `https://images.unsplash.com/photo-${id}?fm=jpg&q=70&w=${w}&auto=format&fit=crop`
 
 const treatments = [
@@ -103,7 +104,7 @@ onBeforeUnmount(() => {
       <a v-for="[href, label] in navLinks" :key="href" :href="href">{{ label }}</a>
     </nav>
     <div class="hdr-actions">
-      <a :href="WA" class="btn btn-white">{{ ui.phone ? 'Book' : 'Book appointment' }}</a>
+      <a :href="BOOK" class="btn btn-white">{{ ui.phone ? 'Book' : 'Book appointment' }}</a>
       <button v-if="ui.narrow" class="burger" :class="{ open: ui.menuOpen }" @click="ui.toggleMenu()" :aria-label="ui.menuOpen ? 'Close menu' : 'Open menu'" :aria-expanded="ui.menuOpen"><span><i></i><i></i></span></button>
     </div>
   </div>
@@ -128,7 +129,7 @@ onBeforeUnmount(() => {
     <div data-hero-in class="badge glass"><i></i>Now open in Hulimavu, Bengaluru</div>
     <h1 data-hero-in>Your smile, <span class="accent">our signature.</span></h1>
     <div data-hero-in class="hero-cta">
-      <a :href="WA" class="btn btn-white">Book on WhatsApp</a>
+      <a :href="BOOK" class="btn btn-white">Book appointment</a>
       <a href="tel:8792885556" class="btn btn-glass glass">Call now</a>
     </div>
   </div>
@@ -199,7 +200,7 @@ onBeforeUnmount(() => {
           <p>{{ t.desc }}</p>
         </div>
       </a>
-      <a :href="WA" class="wwd-tile wwd-cta">
+      <a :href="BOOK" class="wwd-tile wwd-cta">
         <img src="/photos/reception.jpg" alt="" loading="lazy">
         <div class="wwd-cap glass-dark">
           <h3>Not sure what you need?</h3>
@@ -229,7 +230,7 @@ onBeforeUnmount(() => {
         <button class="s-btn s-prev glass-dark" aria-label="Previous smile" @click="slide(-1)">‹</button>
         <button class="s-btn s-next glass-dark" aria-label="Next smile" @click="slide(1)">›</button>
       </div>
-      <a :href="WA" class="u-link">Your smile could be next — book a consultation</a>
+      <a :href="BOOK" class="u-link">Your smile could be next — book a consultation</a>
     </div>
     <div class="split split-top" data-split-top><img :src="u('1677026010083-78ec7f1b84ed', 2000)" alt=""></div>
     <div class="split split-bot" data-split-bot><img :src="u('1677026010083-78ec7f1b84ed', 2000)" alt=""></div>
@@ -250,18 +251,18 @@ onBeforeUnmount(() => {
         </div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto">
-        <a :href="WA" class="h-bright" style="background:#8c1032;color:#fff;border-radius:999px;padding:12px 20px;font-size:14px">Book now</a>
-        <a href="https://maps.google.com/?q=MS+Arcade+Pai+Layout+Hulimavu+Bengaluru" class="h-glass glass" style="border-radius:999px;padding:12px 20px;font-size:14px">Get directions ↗</a>
+        <a :href="BOOK" class="h-bright" style="background:#8c1032;color:#fff;border-radius:999px;padding:12px 20px;font-size:14px">Book now</a>
+        <a href="https://maps.app.goo.gl/1uwJJy3aBwLvMYMB7" class="h-glass glass" style="border-radius:999px;padding:12px 20px;font-size:14px">Get directions ↗</a>
       </div>
     </div>
-    <div data-reveal :style="{ minHeight: mapH }" style="position:relative;border-radius:clamp(24px,3vw,40px);overflow:hidden;background:#e9e2e3"><iframe title="Map to K1 Danta Studio" src="https://maps.google.com/maps?q=Hulimavu%20Metro%20Station%2C%20Bannerghatta%20Road%2C%20Bengaluru&z=16&output=embed" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+    <div data-reveal :style="{ minHeight: mapH }" style="position:relative;border-radius:clamp(24px,3vw,40px);overflow:hidden;background:#e9e2e3"><iframe title="Map to K1 Danta Studio" src="https://maps.google.com/maps?q=K1%20Danta%20Studio%2C%20MS%20Arcade%2C%20Hulimavu%2C%20Bengaluru&z=17&output=embed" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
   </section>
 
   <section data-screen-label="CTA" style="padding:clamp(56px,8vw,120px) 0">
     <div data-reveal class="on-dark" style="background:#8c1032;color:#fff;border-radius:clamp(24px,3vw,40px);padding:clamp(40px,7vw,96px) clamp(24px,4vw,56px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:28px">
       <h2 style="margin:0;font-weight:400;font-size:clamp(34px,5vw,76px);line-height:1;letter-spacing:-.035em;max-width:900px;text-wrap:balance">Your next step toward a <span class="accent">healthier, more confident</span> smile</h2>
       <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
-        <a :href="WA" class="btn btn-white">Book Now</a>
+        <a :href="BOOK" class="btn btn-white">Book Now</a>
         <a href="tel:8792885556" class="btn btn-glass glass">+91 87928 85556</a>
       </div>
     </div>
