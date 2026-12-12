@@ -45,7 +45,7 @@ const contactRows = [
   ['Call', '8792885556', 'tel:8792885556'],
   ['Email', 'k1dantastudio@gmail.com', 'mailto:k1dantastudio@gmail.com', 'overflow-wrap:anywhere'],
   ['Web', 'www.k1antastudio.in', 'https://www.k1antastudio.in'],
-  ['Hours', 'To be confirmed', null, 'color:#a99ea1'],
+  ['Hours', '10am – 1pm · 5pm – 8pm'],
 ]
 
 const cardH = computed(() => (ui.phone ? '380px' : '420px'))
@@ -230,7 +230,6 @@ onBeforeUnmount(() => {
         <button class="s-btn s-next glass-dark" aria-label="Next smile" @click="slide(1)">›</button>
       </div>
       <a :href="WA" class="u-link">Your smile could be next — book a consultation</a>
-      <p class="smiles-note">Illustrative photos · patient cases coming soon</p>
     </div>
     <div class="split split-top" data-split-top><img :src="u('1677026010083-78ec7f1b84ed', 2000)" alt=""></div>
     <div class="split split-bot" data-split-bot><img :src="u('1677026010083-78ec7f1b84ed', 2000)" alt=""></div>
